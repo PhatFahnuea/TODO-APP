@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import styles from "../styles/Home.module.css";
 
-// ─── constants ────────────────────────────────────────────────────────────────
 const CATEGORIES = ["Work", "Study", "Personal"];
 const PRIORITIES  = ["High", "Medium", "Low"];
 const STATUSES    = ["Todo", "In Progress", "Done"];
@@ -25,7 +24,6 @@ const STATUS_COLORS = {
   "Done":        { bg: "#E1F5EE", text: "#0F6E56" },
 };
 
-// ─── seed data ─────────────────────────────────────────────────────────────────
 const SEED = {
   fah: [
     { id: 1, title: "Design landing page",   category: "Work",     priority: "High",   status: "In Progress", due: "2026-03-20", tags: ["@B"],  desc: "Wireframe + mockup",    createdAt: "2026-03-10" },
@@ -45,7 +43,6 @@ const DEMO_USERS = {
   nuea: { name: "Nuea", avatar: "N", color: "#534AB7", bg: "#ede9fe", password: "1234" },
 };
 
-// ─── localStorage helpers ──────────────────────────────────────────────────────
 function loadTasks(uid) {
   try {
     const raw = localStorage.getItem(`tasks_${uid}`);
@@ -60,7 +57,6 @@ function persistTasks(uid, list) {
   try { localStorage.setItem(`tasks_${uid}`, JSON.stringify(list)); } catch {}
 }
 
-// ─── component ─────────────────────────────────────────────────────────────────
 export default function Home() {
   // auth
   const [user,     setUser]     = useState(null);
@@ -97,7 +93,6 @@ export default function Home() {
     if (user) persistTasks(user.uid, next);
   };
 
-  // ── auth ───────────────────────────────────────────────────────────────────
   const doLogin = (e) => {
     e.preventDefault();
     const u = DEMO_USERS[loginId];
@@ -118,7 +113,6 @@ export default function Home() {
     setSearch("");
   };
 
-  // ── form ───────────────────────────────────────────────────────────────────
   const openAdd = () => {
     setEditId(null);
     setFTitle(""); setFDesc(""); setFCatF("Work"); setFPriF("Medium");
@@ -158,7 +152,6 @@ export default function Home() {
     setTasks(tasks.map(t => t.id === id ? { ...t, status: t.status === "Done" ? "Todo" : "Done" } : t));
   };
 
-  // ── derived ────────────────────────────────────────────────────────────────
   const today = new Date().toISOString().slice(0, 10);
 
   const filtered = tasks.filter(t => {
@@ -179,7 +172,6 @@ export default function Home() {
   const overdueN = tasks.filter(t => t.due && t.due < today && t.status !== "Done").length;
   const donePct  = total ? Math.round(doneN / total * 100) : 0;
 
-  // ── login screen ────────────────────────────────────────────────────────────
   if (!user) {
     return (
       <div className={styles.loginBg}>
@@ -214,7 +206,6 @@ export default function Home() {
     );
   }
 
-  // ── main app ────────────────────────────────────────────────────────────────
   return (
     <div className={styles.container}>
 
@@ -408,7 +399,6 @@ export default function Home() {
         </>
       )}
 
-      {/* ── MODAL FORM ── */}
       {showForm && (
         <div className={styles.overlay} onClick={e => e.target === e.currentTarget && closeForm()}>
           <div className={styles.formCard}>
