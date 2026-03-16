@@ -2,8 +2,8 @@
 
 A multi-user task management web application built with **Next.js**, deployed on Vercel.
 
-🔗 **Live Demo:** https://todo-app-phatfahnuea.vercel.app  
-🐙 **GitHub:** https://github.com/PhatFahnuea/TODO-APP
+**Live Demo:** https://phat-todoapp.vercel.app/ 
+**GitHub:** https://github.com/PhatFahnuea/TODO-APP
 
 ---
 
