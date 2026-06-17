@@ -3,20 +3,19 @@
 A multi-user task management web application built with **Next.js**, deployed on Vercel.
 
 **Live Demo:** https://phat-todoapp.vercel.app/ 
-**GitHub:** https://github.com/PhatFahnuea/TODO-APP
 
 ---
 
 ## Features
 
-- 🔐 Multi-user login (each user has their own task list)
-- 📁 Category filter — Work, Study, Personal
-- ✅ Add, edit, delete tasks
-- 🏷️ Tag related members (@A–@F)
-- 🔍 Search and filter by status & priority
-- 📊 Dashboard with stats and charts
-- 📅 Due date with overdue warning
-- 💾 Data saved in localStorage
+- Multi-user login (each user has their own task list)
+- Category filter — Work, Study, Personal
+- Add, edit, delete tasks
+- Tag related members (@A–@F)
+- Search and filter by status & priority
+- Dashboard with stats and charts
+- Due date with overdue warning
+- Data saved in localStorage
 
 ## Demo Accounts
 
